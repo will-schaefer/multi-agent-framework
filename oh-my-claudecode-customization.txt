@@ -1,0 +1,397 @@
+﻿Oh-my-claudecode (OMC) — Complete Customization Guide
+This report identifies every customizable area in the oh-my-claudecode (OMC) repository (v4.2.9, Feb 2026). For each area, you will find what it controls, how to customize it, and practical use cases.
+
+
+1. Configuration Scope (Project vs. Global)
+OMC operates at two configuration levels, and understanding this is essential before customizing anything else.
+Project-scoped configuration is stored at ./.claude/CLAUDE.md inside your project directory. This is created when you run /oh-my-claudecode:omc-setup and choose the local option. It only affects the current project and does not interfere with other projects.
+
+
+Global configuration is stored at ~/.claude/CLAUDE.md and applies to every Claude Code session. When both exist, project-scoped configuration takes precedence over global.
+
+
+What this means for customization: You can have different orchestration behaviors, agent preferences, and delegation rules per project. A TypeScript monorepo could have strict type-checking agents enforced, while a quick prototyping project could default to ecomode for token savings.
+
+
+Use cases: Teams sharing a repository can commit ./.claude/CLAUDE.md to version control so every developer gets the same OMC behavior. Individual developers can maintain a global config for personal preferences (such as preferred notification channels or default execution mode) while overriding them per project.
+
+
+You must re-run /oh-my-claudecode:omc-setup after any plugin update to ensure the latest CLAUDE.md template is applied.
+
+
+2. Agent Customization (30 Specialized Agents)
+OMC ships with 30 agent definition files as markdown in the agents/ directory. Each agent is a .md file with YAML frontmatter that defines name, description, model tier, and tools, followed by a system prompt. You can fully customize these agents by editing the files in ~/.claude/agents/.
+
+
+The full list of agents includes: analyst, api-reviewer, architect, build-fixer, code-reviewer, critic, debugger, deep-executor, dependency-expert, designer, document-specialist, executor, explore, git-master, information-architect, performance-reviewer, planner, product-analyst, product-manager, qa-tester, quality-reviewer, quality-strategist, scientist, security-reviewer, style-reviewer, test-engineer, ux-researcher, verifier, vision, and writer.
+
+
+What you can customize per agent:
+
+
+Name and description: Change how the agent identifies itself and what it is known for.
+
+
+Model tier: Set to haiku, sonnet, or opus. This directly controls cost and capability. For example, you could set the executor agent to haiku for simple boilerplate tasks but opus for complex refactoring.
+
+
+Tools available: Each agent has a defined tool list (Read, Grep, Glob, Bash, Edit, etc.). You can restrict or expand this. For instance, you might remove Bash from certain agents for security.
+
+
+System prompt: This is the core behavioral directive. You can rewrite the entire agent personality, add domain-specific instructions, enforce coding conventions, or restrict scope.
+
+
+MCP consultation: Agents can optionally consult Codex (GPT) or Gemini for second opinions. You can enable or disable this per agent.
+
+
+Tiered model routing: OMC supports running the same agent at different model tiers. For example, architect-low (haiku), architect-medium (sonnet), and architect (opus) are different tiers of the same agent. This is configured in src/agents/definitions.ts.
+
+
+Use cases: A frontend-heavy team could customize the designer agent to include React/Tailwind conventions in its system prompt. A security-conscious organization could expand the security-reviewer’s checklist to include OWASP-specific checks. You could create an entirely new agent by adding a new .md file to the agents/ directory following the same frontmatter format.
+
+
+2. Orchestration Modes
+3. OMC provides seven distinct orchestration modes, and you can customize which one is your default and how each behaves.
+Team (recommended): The canonical staged pipeline that runs team-plan, team-prd, team-exec, team-verify, and team-fix in sequence. You can customize the stage routing (which agents handle which stage), the maximum fix-loop count before marking a task as failed, and the agent composition per stage. Team requires the experimental environment variable CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS set to “1” in ~/.claude/settings.json.
+
+
+Autopilot: Single lead agent for autonomous execution. Customizable through the autopilot skill prompt in skills/autopilot/. Good for end-to-end feature work where you want minimal interaction.
+
+
+Ultrawork: Maximum parallelism without the Team overhead. You can customize the maximum number of concurrent agents (default supports up to 20 parallel agents).
+
+
+Ralph: Persistent mode with verify/fix loops. Ralph wraps ultrawork with persistence — it keeps iterating until the task is verified complete. You can customize how aggressive the persistence loop is.
+
+
+Ecomode: Token-efficient routing that uses haiku and sonnet instead of opus where possible. Customizable savings target (30-50% token reduction). Ecomode acts as a modifier that can be combined with other modes.
+
+
+Pipeline: Sequential, staged processing where agents chain together and pass data. You can define custom stage sequences for specific workflows.
+
+
+Swarm/Ultrapilot (legacy): These now route to Team under the hood but are still supported for backward compatibility. The swarm N agents syntax is still recognized for agent count extraction.
+
+
+Default execution mode customization: You can set the default execution mode in ~/.claude/.omc-config.json under the defaultExecutionMode key. Generic keywords like “fast” or “parallel” will use this default. Conflict resolution rules: explicit mode keywords override defaults; ecomode wins when both ecomode and another mode are present; ralph includes ultrawork; autopilot and ultrapilot are mutually exclusive.
+
+
+Use cases: Set ecomode as the default for budget-conscious teams. Use Team for coordinated multi-developer projects. Use pipeline for strict CI/CD-like sequential processing. Use ralph for tasks that absolutely must finish (such as migration scripts).
+
+
+4. Skills System (41 Skills)
+Skills are user-invocable commands exposed as /oh-my-claudecode:<skill-name> slash commands. Each skill lives in its own directory under skills/ and contains a SKILL.md definition file and often a prompt.md file. OMC ships with 41 skills across three categories.
+
+
+Core workflow skills: orchestrate, autopilot, ultrawork, ultrapilot, swarm, pipeline, ecomode, ralph, ralph-init, ultraqa, plan, ralplan, review, team, and cancel.
+
+
+Enhancement skills: deepinit, deepsearch, analyze, sciomc, frontend-ui-ux, git-master, tdd, learner, build-fix, code-review, security-review, and external-context.
+
+
+Utility skills: note, omc-setup, omc-doctor, omc-help, hud, release, mcp-setup, writer-memory, project-session-manager (psm), skill, configure-discord, configure-telegram, and learn-about-omc.
+
+
+What you can customize: Each skill’s prompt.md can be edited to change how the skill instructs Claude to behave. For example, you could modify the autopilot skill to always start with a planning phase, or you could modify the code-review skill to enforce your team’s specific review checklist.
+
+
+Custom skill creation: You can create entirely new skills using /oh-my-claudecode:skill add <name>. This creates a new directory under your local skills folder. The learner skill can automatically extract reusable patterns from your coding sessions and save them as new skills.
+
+
+Silent activation skills: Some skills like frontend-ui-ux and git-master activate automatically when the system detects relevant work (UI/component work or git operations) without requiring explicit invocation. You can modify the trigger conditions for these.
+
+
+Use cases: Create a custom “deploy” skill that automates your specific deployment workflow. Modify the tdd skill to enforce your team’s test naming conventions. Create a “documentation” skill that generates docs in your preferred format.
+
+
+4. Hooks System (10 Lifecycle Hook Points)
+5. The hooks system (defined in hooks/hooks.json) intercepts Claude Code lifecycle events and runs custom scripts. This is one of the most powerful customization surfaces. There are 10 distinct hook points, each with configurable matchers and timeouts.
+UserPromptSubmit: Fires on every user prompt. Runs keyword-detector.mjs (detects magic keywords like “ultrawork”, “ralph”, etc.) and skill-injector.mjs (injects relevant skill context). You can add your own scripts here to detect custom keywords or inject project-specific context on every prompt.
+
+
+SessionStart: Fires when a Claude Code session begins. Runs session-start.mjs and project-memory-session.mjs. Also has two additional matchers: “init” (runs setup-init.mjs for first-time setup) and “maintenance” (runs setup-maintenance.mjs). You can add initialization scripts for logging, environment checks, or team notifications.
+
+
+PreToolUse: Fires before any tool is executed. Runs pre-tool-enforcer.mjs which can block, modify, or log tool calls. You could add scripts here to enforce file path restrictions, log all file edits, or prevent certain destructive operations.
+
+
+PermissionRequest: Fires when a Bash command requests permission. Runs permission-handler.mjs. Customizable to auto-approve specific safe commands or add additional security checks.
+
+
+PostToolUse: Fires after any tool executes. Runs post-tool-verifier.mjs and project-memory-posttool.mjs. You can add scripts to validate tool outputs, track changes, or trigger notifications after specific tool uses.
+
+
+SubagentStart and SubagentStop: Fire when sub-agents spawn and terminate. Run subagent-tracker.mjs. Customizable for logging, monitoring agent performance, or enforcing agent limits.
+
+
+PreCompact: Fires before context compaction. Runs pre-compact.mjs and project-memory-precompact.mjs. You can add scripts to preserve critical context before compaction or save state.
+
+
+Stop: Fires when Claude stops. Runs persistent-mode.cjs which handles ralph/ultrawork persistence behavior. Customizable to add cleanup tasks or notifications.
+
+
+SessionEnd: Fires when a session ends. Runs session-end.mjs. You can add scripts for session summaries, analytics logging, or cleanup.
+
+
+Each hook entry has a “matcher” (use “*” for all, or specific strings), “type” (always “command”), “command” (the script to run), and “timeout” (in seconds). You can add your own custom hooks by appending to the hooks array for any event, and the template hooks in templates/hooks/ provide additional examples.
+
+
+Kill switches: Set DISABLE_OMC=1 to disable all hooks, or OMC_SKIP_HOOKS=hook1,hook2 to skip specific hooks by name.
+
+
+Use cases: Add a PostToolUse hook that sends a Slack message whenever a file in the src/api/ directory is modified. Add a SessionStart hook that loads project-specific environment variables. Add a PreToolUse hook that blocks edits to protected files.
+
+
+6. Rules Templates
+OMC provides a rules template system in the templates/rules/ directory. These are pre-built rule files you can copy into your project’s .claude/rules/ directory and customize.
+
+
+Available templates: coding-style.md (code style and formatting guidelines), testing.md (testing requirements and coverage targets), security.md (security checklist and best practices), performance.md (performance guidelines and model selection), and git-workflow.md (git commit and PR workflow).
+
+
+How it works: Rules placed in .claude/rules/*.md are automatically discovered by OMC and injected into context for all agents working in your project. Each template includes [CUSTOMIZE] markers where you should add project-specific guidelines.
+
+
+Setup: Create a .claude/rules/ directory in your project root, copy the templates you want, and edit them with your project conventions.
+
+
+Use cases: Enforce that all code follows a specific style guide (like Airbnb or Google style). Require 80% test coverage for all new code. Mandate security reviews for any changes to authentication or payment code. Enforce conventional commits for all git operations. Set performance budgets for frontend bundles.
+
+
+Important: Rules are injected into every agent’s context, so they act as universal constraints across all OMC operations in your project.
+
+
+6. HUD (Heads-Up Display) Statusline
+7. The HUD is a real-time statusline that shows orchestration metrics in your terminal. It is highly customizable via ~/.claude/settings.json under the “omcHud” key.
+Configurable elements (each can be toggled true/false): cwd (current working directory, default off), gitRepo (git repository name, default off), gitBranch (current git branch, default off), omcLabel (the [OMC] label, default on), contextBar (context window usage meter, default on), agents (active agent count, default on), todos (todo progress, default on), ralph (ralph loop status, default on), and autopilot (autopilot status, default on).
+
+
+Presets: minimal (bare essentials only), focused (key elements without noise), full (all elements visible), dense (compact all-info view), analytics (detailed cost and token tracking), and opencode (styled after the opencode project).
+
+
+Budget warning thresholds: The HUD’s analytics display has configurable warning thresholds for token budget alerts.
+
+
+The HUD source code lives in src/hud/ with separate files for rendering (render.ts), colors (colors.ts), state management (state.ts, omc-state.ts), analytics display (analytics-display.ts), background task tracking (background-tasks.ts), and transcript parsing (transcript.ts).
+
+
+Use cases: Use the “analytics” preset when you need to monitor token costs during expensive operations. Use “minimal” when you want a clean terminal with no distractions. Enable gitBranch and gitRepo for multi-repo workflows. Configure budget warnings to alert you before exceeding cost limits.
+
+
+8. Magic Keywords
+Magic keywords are natural language shortcuts detected by the keyword-detector.mjs hook. Including these words anywhere in your prompt activates enhanced modes without needing slash commands. The keyword detection system is customizable through the scripts/keyword-detector.mjs file.
+
+
+Built-in keywords and their triggers: “ultrawork”, “ulw”, “uw” activate parallel agent orchestration. “Ecomode”, “eco”, “efficient”, “save-tokens”, “budget” activate token-efficient execution. “Autopilot”, “build me”, “I want a” activate full autonomous execution. “Ultrapilot”, “parallel build”, “swarm build” activate parallel autopilot. “Ralph”, “don’t stop”, “must complete” activate persistence mode. “Plan this”, “plan the” start a planning session. “Ralplan” starts iterative planning consensus. “Search”, “find”, “locate” activate enhanced search. “Analyze”, “investigate”, “debug” activate deep analysis. “Sciomc” activates parallel research. “Tdd”, “test first”, “red green” activate TDD workflow. “Swarm N agents” activates coordinated agent swarm. “Pipeline”, “chain agents” activate sequential chaining. “Stop”, “cancel”, “abort” trigger unified cancellation.
+
+
+MCP delegation keywords: “ask codex”, “use codex”, “delegate to codex” route to Codex. “Ask gemini”, “use gemini”, “delegate to gemini” route to Gemini. Important: bare keywords without an intent phrase do not trigger delegation.
+
+
+Customization: You can modify keyword-detector.mjs to add your own custom keywords that trigger specific behaviors. You could map “deploy” to a custom deployment workflow, or “review” to always invoke the code-review skill with your team’s specific parameters.
+
+
+Use cases: Teams can create project-specific magic words. For instance, “ship it” could trigger a deployment pipeline. “Pen test” could trigger the security-reviewer with extra rigor.
+
+
+8. MCP Server Configuration and Multi-AI Orchestration
+9. OMC’s .mcp.json defines three MCP bridge servers that enable multi-AI orchestration. Each server is customizable.
+Server “t” (MCP Server): The main OMC tooling server, providing state management, notepad, project memory, LSP tools, AST tools, and Python REPL.
+
+
+Server “x” (Codex/OpenAI): Bridges to OpenAI’s Codex for architecture review, planning validation, critical analysis, code review, security review, and test strategy. Particularly strong for roles like architect, planner, critic, analyst, code-reviewer, and security-reviewer.
+
+
+Server “g” (Gemini): Bridges to Google’s Gemini for UI/UX design review, documentation, visual analysis, and large-context tasks (1M token context window). Particularly strong for designer, writer, and vision roles.
+
+
+Customizable parameters: Agent role (agent_role can be set to any OMC agent), prompt (inline text), prompt_file and output_file for large context or background execution, background mode for async execution, and reasoning_effort parameter for per-call control.
+
+
+Path boundary rules: MCP tools enforce strict path boundaries. Customizable via environment variables: OMC_MCP_OUTPUT_PATH_POLICY (strict or redirect_output), OMC_MCP_OUTPUT_REDIRECT_DIR (default .omc/outputs), OMC_MCP_ALLOW_EXTERNAL_PROMPT (allow reading files outside working directory), and OMC_ALLOW_EXTERNAL_WORKDIR (allow working directory outside the project worktree).
+
+
+Use cases: Enable Gemini for large codebase design reviews that exceed Claude’s context window. Use Codex for cross-validation of architectural decisions. Run background MCP jobs for long-running analysis tasks while continuing interactive work.
+
+
+10. Notification System (Telegram, Discord, Slack, File)
+OMC has a full notification system (src/notifications/) that can be configured to alert you when sessions complete, agents finish, or idle states are detected.
+
+
+Supported channels: Telegram (via bot token and chat ID), Discord (via webhook URL or Bot API with channel ID), Slack (via incoming webhook URL), and file-based callbacks.
+
+
+Configuration via environment variables: OMC_TELEGRAM_BOT_TOKEN, OMC_TELEGRAM_CHAT_ID, OMC_DISCORD_WEBHOOK_URL, OMC_DISCORD_NOTIFIER_BOT_TOKEN, OMC_DISCORD_NOTIFIER_CHANNEL, OMC_DISCORD_MENTION, and OMC_SLACK_WEBHOOK_URL.
+
+
+Tag customization for stop callbacks: You can configure who gets tagged when stop callbacks send session summaries. Telegram tags normalize usernames to Medical Captive SBCs
+10. Model Routing and Cost Optimization
+11. OMC includes a smart model routing system that maps task complexity to the appropriate model tier. This is defined in the CLAUDE.md configuration and the agent definitions.
+Three tiers: haiku (fast, cheap — for quick lookups, lightweight scans, narrow checks), sonnet (standard — for implementation, debugging, reviews), and opus (powerful, expensive — for architecture, deep analysis, complex refactors).
+
+
+How to customize routing: When calling Task, you pass a model parameter. The CLAUDE.md template provides the routing guidance. You can modify the model_routing section in your CLAUDE.md to change which tasks get which models. For example, you could route all code reviews to opus for maximum rigor, or route all simple changes to haiku for cost savings.
+
+
+Ecomode routing: When ecomode is active, the system automatically downgrades model selections where possible. Opus tasks may be routed to sonnet, sonnet tasks may be routed to haiku, saving 30-50% on tokens.
+
+
+Delegation router: The src/config/loader.ts file supports a unified delegation router with configurable external models, allowing you to control which external AI provider handles which type of task.
+
+
+Use cases: A startup watching burn rate could set all non-critical agents to haiku and only use opus for architectural reviews. An enterprise with a quality mandate could set everything to opus for maximum accuracy. A balanced approach would use the default tiered routing but customize specific agents.
+
+
+12. Project Memory and Notepad System
+OMC provides two persistent memory systems that survive context compaction and session boundaries.
+
+
+Project Memory (persistent across sessions): Stored at {worktree}/.omc/project-memory.json with structured sections: techStack, build, conventions, structure, notes, and directives. Accessed via project_memory_read and project_memory_write MCP tools. Supports merge operations and dedicated commands for adding notes and directives. This is where you store persistent project knowledge that agents should always be aware of.
+
+
+Notepad (session memory): Stored at {worktree}/.omc/notepad.md with three priority levels. Priority notes (max 500 chars) are loaded at session start and survive compaction — use for critical reminders. Working notes are timestamped and auto-pruned after 7 days. Manual notes are permanent and never auto-pruned. Context persistence can also be triggered inline using <remember> tags in conversation.
+
+
+What you can customize: The project memory structure and content are entirely user-defined. You populate it with your project’s tech stack, build commands, coding conventions, and architectural decisions. The notepad sections and pruning behavior (7-day auto-prune for working notes) can be customized.
+
+
+Writer Memory: A specialized memory system for writers (skills/writer-memory/), stored in .writer-memory/ directories, providing agentic memory specifically for documentation and content creation workflows.
+
+
+Use cases: Store your project’s tech stack in project memory so every agent knows you use Next.js 14 with TypeScript. Put critical deployment credentials locations in priority notes so they persist through compaction. Use working notes to track progress during long multi-session tasks. Use directives to enforce team-wide coding standards.
+
+
+12. Environment Variables (Complete Reference)
+13. OMC behavior can be extensively customized through environment variables, all set in ~/.claude/settings.json under the “env” key.
+Core OMC control: CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=”1” enables native Team mode. DISABLE_OMC=”1” disables all OMC hooks entirely. OMC_SKIP_HOOKS=”hook1,hook2” skips specific hooks by name. OMC_USE_NODE_HOOKS=”1” forces Node.js hooks on macOS/Linux instead of Bash. CLAUDE_CONFIG_DIR overrides the default Claude config directory path.
+
+
+MCP path policies: OMC_MCP_OUTPUT_PATH_POLICY (strict or redirect_output), OMC_MCP_OUTPUT_REDIRECT_DIR (path, defaults to .omc/outputs), OMC_MCP_ALLOW_EXTERNAL_PROMPT (0 or 1), OMC_ALLOW_EXTERNAL_WORKDIR (0 or 1).
+
+
+Notification channels: OMC_DISCORD_WEBHOOK_URL, OMC_DISCORD_NOTIFIER_BOT_TOKEN, OMC_DISCORD_NOTIFIER_CHANNEL, OMC_DISCORD_MENTION, OMC_TELEGRAM_BOT_TOKEN, OMC_TELEGRAM_CHAT_ID, OMC_SLACK_WEBHOOK_URL.
+
+
+Use cases: Set DISABLE_OMC=1 temporarily when you want vanilla Claude Code without any OMC augmentation. Use OMC_SKIP_HOOKS to disable specific hooks that cause issues. Set up notification env vars to get alerts across multiple channels simultaneously.
+
+
+14. Team Pipeline Customization
+The Team pipeline is the canonical multi-agent orchestration surface, and each stage’s agent composition is customizable.
+
+
+Stage agent routing: team-plan uses explore (haiku) and planner (opus), optionally analyst/architect. Team-prd uses analyst (opus), optionally product-manager/critic. Team-exec uses executor (sonnet) plus task-appropriate specialists (designer, build-fixer, writer, test-engineer, deep-executor). Team-verify uses verifier (sonnet) plus security-reviewer/code-reviewer/quality-reviewer/performance-reviewer as needed. Team-fix uses executor/build-fixer/debugger depending on the defect type.
+
+
+Customizable stage transitions: You can modify when stages transition (for example, requiring explicit acceptance criteria before team-prd moves to team-exec).
+
+
+Fix loop bounds: The team-fix loop has a configurable maximum number of iterations before the task is marked as failed. This prevents infinite loops.
+
+
+Team + Ralph composition: When both team and ralph keywords are used together, team provides the multi-agent orchestration while ralph provides the persistence loop. Both write linked state files. Canceling either mode cancels both.
+
+
+State persistence: Team writes state via state_write(mode=”team”) tracking current_phase, team_name, fix_loop_count, linked_ralph, and stage_history. Sessions can resume from the last incomplete stage.
+
+
+Pre-defined team compositions for common workflows: Feature Development uses analyst, planner, executor, test-engineer, quality-reviewer, verifier. Bug Investigation uses explore, debugger, executor, test-engineer, verifier. Code Review uses style-reviewer, quality-reviewer, api-reviewer, security-reviewer. Product Discovery uses product-manager, ux-researcher, product-analyst, designer.
+
+
+Use cases: Customize team-exec to always include security-reviewer for a security-sensitive project. Add a custom “team-deploy” stage for projects that need automated deployment after verification. Reduce the fix loop count for quick iteration cycles. Increase it for complex migrations where persistence is essential.
+
+
+14. Analytics and Performance Monitoring
+15. OMC includes a comprehensive analytics system (src/analytics/) that tracks agent performance, token usage, and session costs.
+CLI commands: “omc stats” for current session statistics, “omc cost daily” and “omc cost weekly” for cost reports, “omc agents” for agent breakdown, “omc backfill” to import historical transcript data.
+
+
+Agent Observatory: Real-time agent status tracking, efficiency metrics, and bottleneck detection accessible via the HUD or API.
+
+
+Session Replay: Full event timelines stored in .omc/state/agent-replay-*.jsonl files for post-session analysis and debugging.
+
+
+Intervention System: Automatic detection of stale agents, cost overruns, and performance issues with auto-correction capabilities.
+
+
+What you can customize: The HUD analytics preset enables detailed cost tracking in the statusline. Budget warning thresholds are configurable. The analytics data retention and reporting intervals can be adjusted. Transcript backfill allows importing data from previous sessions for historical analysis.
+
+
+Use cases: Track which agents consume the most tokens and optimize routing accordingly. Set daily/weekly budget alerts to prevent cost overruns. Analyze session replays to identify inefficient agent delegation patterns. Use the agent observatory to identify and fix bottleneck agents in parallel workflows.
+
+
+16. Delegation Rules and Path Write Policies
+The CLAUDE.md template contains delegation_rules and path_write_rules sections that control how and when work is delegated to agents versus handled directly.
+
+
+Delegation rules: These define when delegation improves quality, speed, or correctness. The default rules delegate multi-file implementations, refactors, debugging, reviews, planning, research, and verification. You can customize these to be more or less aggressive about delegation. For example, you might add rules that always delegate database migration work to a specialized agent.
+
+
+Path write rules: These control which file paths the orchestrator can write to directly versus delegating to an agent. By default, direct writes are allowed for orchestration/config surfaces like ~/.claude/**, .omc/**, .claude/**, CLAUDE.md, and AGENTS.md. For primary source-code edits, the system prefers delegation to implementation agents. You can customize this to allow direct writes to specific file types or directories.
+
+
+Dependency expert routing: The CLAUDE.md includes rules for when to consult the dependency-expert agent for SDK/API/framework usage. You can customize the threshold for when external documentation lookup is required versus when the agent can proceed with known APIs.
+
+
+Use cases: Enforce that all code in src/critical/ must be handled by the executor with opus model. Allow direct writes to configuration files but require delegation for all source code. Require dependency-expert consultation for any work involving a specific SDK your team is new to.
+
+
+16. LSP and AST Tool Configuration
+17. OMC integrates with Language Server Protocol (LSP) servers and AST-grep for code intelligence.
+LSP tools (12 tools): lsp_hover, lsp_goto_definition, lsp_find_references, lsp_document_symbols, lsp_workspace_symbols, lsp_diagnostics, lsp_diagnostics_directory, lsp_prepare_rename, lsp_rename, lsp_code_actions, lsp_code_action_resolve, and lsp_servers. These require language servers to be installed (typescript-language-server, pylsp, rust-analyzer, gopls, etc.). OMC recently added Dart/Flutter language server support.
+
+
+AST tools (2 tools): ast_grep_search for pattern-based code search using AST matching, and ast_grep_replace for pattern-based code transformation. These use 
+Feb 14, 2026OMC includes a rate limit wait utility that automatically resumes Claude Code sessions when rate limits reset.
+
+
+Commands: “omc wait” checks status and provides guidance. “Omc wait –start” enables the auto-resume daemon. “Omc wait –stop” disables the daemon. Requires tmux for session detection.
+
+
+What you can customize: The auto-resume behavior, the polling interval for checking rate limit status, and integration with the notification system to alert you when rate limits are hit or cleared.
+
+
+Use cases: Enable auto-resume for overnight ralph sessions so they continue automatically when rate limits clear. Combine with Telegram notifications to know when a rate-limited session resumes. Essential for long-running autonomous tasks where manual intervention to resume is impractical.
+
+
+18. Project Session Manager (Worktrees and tmux)
+19. The project-session-manager skill (also accessible as “psm”) manages isolated development environments using git worktrees and tmux sessions. This is customizable to support your team’s branching strategy and parallel development workflow.
+What it does: Creates isolated git worktrees for each development task, manages tmux sessions tied to those worktrees, and ensures OMC state is properly isolated per session using PID/session ID namespacing.
+
+
+All OMC state is worktree-scoped, meaning .omc/state/, .omc/notepad.md, .omc/project-memory.json, .omc/plans/, .omc/research/, and .omc/logs/ all live under the git worktree root, not in ~/.claude/.
+
+
+Use cases: Run multiple parallel OMC sessions on different features simultaneously. Each session has its own isolated state. Use worktrees for feature branches so multiple agents can work on different features without conflicting.
+
+
+20. Platform-Specific Configuration
+OMC supports Windows, macOS, and Linux with platform-specific customization options.
+
+
+Hook type: Windows uses Node.js (.mjs) hooks by default. macOS and Linux use Bash (.sh) hooks by default, but you can switch to Node.js hooks by setting OMC_USE_NODE_HOOKS=1.
+
+
+Platform detection: The src/platform/ directory handles cross-platform compatibility. Windows has 100% cross-platform compatibility as of v3.x.
+
+
+CI/Non-interactive environments: The non-interactive-env hook detects CI environments and adjusts behavior accordingly. You can customize this for your specific CI/CD pipeline.
+
+
+Use cases: Force Node.js hooks on Linux for consistency across a mixed Windows/Linux team. Customize CI behavior to skip interactive prompts and use headless operation modes.
+
+
+Summary: Key Configuration Files at a Glance
+Here is a consolidated list of every file and location you can customize, organized by where they live:
+
+
+Global configuration (affects all projects): ~/.claude/CLAUDE.md is the master orchestration configuration. ~/.claude/settings.json holds environment variables, HUD settings, and team mode enablement. ~/.claude/agents/*.md are the agent definition files. ~/.claude/.omc-config.json stores the default execution mode and other global preferences.
+
+
+Project-scoped configuration (affects only the current project): ./.claude/CLAUDE.md overrides global config for this project. ./.claude/rules/*.md are auto-discovered project rules. ./.omc/project-memory.json is persistent project knowledge. ./.omc/notepad.md is session-scoped memory. ./.omc/state/ contains mode state files, session replays, and analytics. ./.omc/plans/ stores planning documents. ./.omc/research/ stores research outputs.
+
+
+Plugin-level configuration (within the plugin installation): hooks/hooks.json defines all lifecycle hooks. agents/*.md defines the 30 specialized agents. skills/*/SKILL.md and skills/*/prompt.md define all 41 skills. templates/rules/ contains customizable rule templates. templates/hooks/ contains hook templates. .mcp.json configures the three MCP bridge servers. scripts/*.mjs contains all the hook implementation scripts.
+
+
+This guide covers version 4.2.9 of oh-my-claudecode (February 2026). The project is actively developed with frequent releases, so new customization surfaces may be added in future versions. Always run /oh-my-claudecode:omc-setup after updating to apply the latest configuration templates.

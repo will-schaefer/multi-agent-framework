@@ -1,0 +1,35 @@
+# Multi-Agent Framework — Knowledge Base
+
+This repository is a **research and analysis knowledge base** for multi-agent AI frameworks, MCP servers, and the broader AI agent ecosystem. It contains no source code, build system, or tests — only analysis documents and curated resource lists.
+
+## Document Inventory
+
+| File | What It Covers |
+|------|----------------|
+| `omc-framework-analysis.md` | Deep analysis of Oh-My-ClaudeCode (OMC) v4.2.7 — persistence engine, 28-agent taxonomy, hook system, mode composition, strengths/weaknesses |
+| `oh-my-claudecode-customization.txt` | OMC v4.2.9 complete customization guide — configuration scopes, agent editing, hook customization, mode tuning, MCP server setup |
+| `atomic-agents-framework-analysis` | Analysis of BrainBlend-AI/atomic-agents v2.3.0 — schema-first design, Pydantic type safety, MCP connector, competitive positioning (scored 7.2/10) |
+| `ruvnet_claude-flow.md` | Deep analysis of ruvnet/claude-flow v3.1.0-alpha — swarm orchestration, Queen coordinator, SONA neural routing, 22-package monorepo, MCP-first architecture |
+| `mcp-servers-research-quality-report.md` | Quality report on 1,401+ MCP servers across 10 categories — top picks per category, cross-category top 10, star counts, tool inventories |
+| `master-curated-lists.md` | 115+ curated GitHub awesome-lists mapped to 20 agent framework component categories — frameworks, MCP, skills, subagents, memory, observability, security, RAG |
+| `AI-analysis-framework.md` | Methodology guide for analyzing agentic systems — role decomposition, trace audits, agent-readability, tokenomics, refactoring for autonomy |
+
+## Frameworks Analyzed
+
+- **OMC (Oh-My-ClaudeCode)** — Claude Code plugin with persistence engine, tiered model routing, composable execution modes, 28 specialized agents, and lifecycle hooks. Strong persistence design; concerns about complexity tax and agent taxonomy bloat.
+- **Atomic Agents** — Lightweight Python framework using Instructor + Pydantic for schema-first agent pipelines. Excellent type safety and modularity; lacks built-in orchestration and has a thin tool ecosystem.
+- **claude-flow** — TypeScript swarm orchestration framework with MCP-first design, Queen-based hierarchical coordination, multi-backend memory (SQLite + HNSW vectors), and SONA self-learning. Ambitious scope; alpha instability and complexity accretion concerns.
+
+## Cross-Cutting Themes
+
+These topics appear across multiple documents:
+
+- **MCP integration** — All three frameworks use or support Model Context Protocol; the MCP quality report covers the server ecosystem independently
+- **Memory patterns** — File-based state (OMC), in-memory with no persistence (Atomic Agents), multi-backend SQLite+vector (claude-flow)
+- **Agent hierarchies** — Flat taxonomy with keyword routing (OMC), no built-in orchestration (Atomic Agents), Queen-domain hierarchical mesh (claude-flow)
+- **Cost optimization** — Tiered model routing appears in both OMC and claude-flow; tokenomics analysis covered in the methodology guide
+- **Schema/type safety** — Pydantic schemas (Atomic Agents), Zod validation (claude-flow), structured prompt templates (OMC)
+
+## Configuration
+
+MCP servers enabled via `.claude/settings.local.json`: Tavily (search), Sequential Thinking, Playwright (browser automation).
