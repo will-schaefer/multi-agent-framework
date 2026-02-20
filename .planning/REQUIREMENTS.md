@@ -39,10 +39,10 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| REQ-ORCH-01 | - | Pending |
-| REQ-ORCH-02 | - | Pending |
-| REQ-ORCH-03 | - | Pending |
-| REQ-MEM-01 | - | Pending |
-| REQ-MEM-02 | - | Pending |
-| REQ-UI-01 | - | Pending |
-| REQ-UI-02 | - | Pending |
+| REQ-ORCH-01 | 3 | Pending |
+| REQ-ORCH-02 | 3 | Pending |
+| REQ-ORCH-03 | 1 | Pending |
+| REQ-MEM-01 | 2 | Pending |
+| REQ-MEM-02 | 2 | Pending |
+| REQ-UI-01 | 1 | Pending |
+| REQ-UI-02 | 3 | Pending |
