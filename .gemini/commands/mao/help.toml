@@ -1,0 +1,4 @@
+description = "Displays help for the Meta-Agent Orchestrator (MAO) commands."
+prompt = """
+!{node src/cli.js help}
+"""

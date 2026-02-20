@@ -12,6 +12,7 @@ This repository is a **research and analysis knowledge base** for multi-agent AI
 | `ruvnet_claude-flow.md` | Deep analysis of ruvnet/claude-flow v3.1.0-alpha — swarm orchestration, Queen coordinator, SONA neural routing, 22-package monorepo, MCP-first architecture |
 | `mcp-servers-research-quality-report.md` | Quality report on 1,401+ MCP servers across 10 categories — top picks per category, cross-category top 10, star counts, tool inventories |
 | `master-curated-lists.md` | 115+ curated GitHub awesome-lists mapped to 20 agent framework component categories — frameworks, MCP, skills, subagents, memory, observability, security, RAG |
+| `repo-analysis/gastown-framework-analysis.md` | Deep analysis of steveyegge/gastown v0.7.0 — git-backed crash recovery, persistent agent identity, 7-role coordination (Mayor/Polecat/Refinery), GUPP/MEOW/NDI innovations, K8s operator, strengths/weaknesses |
 | `AI-analysis-framework.md` | Methodology guide for analyzing agentic systems — role decomposition, trace audits, agent-readability, tokenomics, refactoring for autonomy |
 
 ## Frameworks Analyzed
@@ -19,6 +20,7 @@ This repository is a **research and analysis knowledge base** for multi-agent AI
 - **OMC (Oh-My-ClaudeCode)** — Claude Code plugin with persistence engine, tiered model routing, composable execution modes, 28 specialized agents, and lifecycle hooks. Strong persistence design; concerns about complexity tax and agent taxonomy bloat.
 - **Atomic Agents** — Lightweight Python framework using Instructor + Pydantic for schema-first agent pipelines. Excellent type safety and modularity; lacks built-in orchestration and has a thin tool ecosystem.
 - **claude-flow** — TypeScript swarm orchestration framework with MCP-first design, Queen-based hierarchical coordination, multi-backend memory (SQLite + HNSW vectors), and SONA self-learning. Ambitious scope; alpha instability and complexity accretion concerns.
+- **Gas Town** — Go-based multi-agent workspace manager with git-backed crash recovery via Beads ledger, persistent agent identity, 7-role coordination hierarchy (Mayor/Polecat/Witness/Refinery/Deacon/Dogs/Crew), GUPP propulsion, and multi-runtime support (6 CLIs). Tier S (#1, score 8.35); strongest architecture and differentiation in the space; concerns about cost ($100/hr), vibe-coded maturity, and onboarding complexity.
 
 ## Cross-Cutting Themes
 

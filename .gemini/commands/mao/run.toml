@@ -1,0 +1,4 @@
+description = "Runs the Meta-Agent Orchestrator (MAO) for a specific task."
+prompt = """
+!{node src/cli.js run {{args}}}
+"""

@@ -1,0 +1,21 @@
+{
+  "name": "multi-agent-framework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/will-schaefer/multi-agent-framework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/will-schaefer/multi-agent-framework/issues"
+  },
+  "homepage": "https://github.com/will-schaefer/multi-agent-framework#readme"
+}
