@@ -1,4 +1,0 @@
-description = "Displays the current status of the Meta-Agent Orchestrator (MAO)."
-prompt = """
-!{node src/cli.js status}
-"""

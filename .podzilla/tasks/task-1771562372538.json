@@ -1,0 +1,23 @@
+{
+  "id": "task-1771562372538",
+  "intent": "Test Task 1",
+  "status": "in-progress",
+  "created_at": "2026-02-20T04:39:32.538Z",
+  "subtasks": [
+    {
+      "id": "task-1771562372538-sub1",
+      "agent": "deep-research-agent",
+      "goal": "Research requirements and best practices for: Test Task 1"
+    },
+    {
+      "id": "task-1771562372538-sub2",
+      "agent": "python-expert",
+      "goal": "Implement core logic and ensure high code quality for: Test Task 1"
+    },
+    {
+      "id": "task-1771562372538-sub3",
+      "agent": "security-engineer",
+      "goal": "Perform a security audit and identify vulnerabilities for: Test Task 1"
+    }
+  ]
+}

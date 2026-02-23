@@ -11,21 +11,21 @@ This integration combines **SuperGemini** (Strategic Analysis & Deep Research) w
 
 ---
 
-## 2. Squad Capability Mapping
-We map the specialized agents from `gemini-kit` to the 5 Core Squads defined in the Master Analysis.
+## 2. Pod Capability Mapping
+We map the specialized agents from `gemini-kit` to the 5 Core Pods defined in the Master Analysis.
 
-| Framework Squad | Primary Gemini Kit Agent | Supporting Kit Agents | MCP Tooling (From Analysis) |
+| Framework Pod | Primary Gemini Kit Agent | Supporting Kit Agents | MCP Tooling (From Analysis) |
 | :--- | :--- | :--- | :--- |
-| **🏗️ Architect Squad** | `orchestrator` | `planner`, `product-manager` | Sequential Thinking, Memory |
-| **🔧 Builder Squad** | `coder` | `frontend-dev`, `backend-dev` | Filesystem, E2B, JetBrains |
-| **🛡️ Security Squad** | `security-auditor` | `dependency-expert` | Semgrep, IvyCheck |
-| **🔍 Researcher Squad** | `researcher` | `explore`, `analyst` | Exa, Tavily, Firecrawl |
-| **🚀 Ops Squad** | `devops-engineer` | `git-master` | Cloudflare, Docker, Vercel |
+| **🏗️ Architect Pod** | `orchestrator` | `planner`, `product-manager` | Sequential Thinking, Memory |
+| **🔧 Builder Pod** | `coder` | `frontend-dev`, `backend-dev` | Filesystem, E2B, JetBrains |
+| **🛡️ Security Pod** | `security-auditor` | `dependency-expert` | Semgrep, IvyCheck |
+| **🔍 Researcher Pod** | `researcher` | `explore`, `analyst` | Exa, Tavily, Firecrawl |
+| **🚀 Ops Pod** | `devops-engineer` | `git-master` | Cloudflare, Docker, Vercel |
 
 ---
 
 ## 3. The "Compound" Execution Workflow
-We will adopt the Gemini Kit's **Compound System** as the standard operating procedure for the Builder Squad.
+We will adopt the Gemini Kit's **Compound System** as the standard operating procedure for the Builder Pod.
 
 1.  **Explore:** `/explore` (Researcher) - Gathers context.
 2.  **Plan:** `/plan` (Planner) - Decomposes task into steps.

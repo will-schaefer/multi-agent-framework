@@ -1,4 +1,0 @@
-description = "Sets a memory key-value pair in the Meta-Agent Orchestrator (MAO)."
-prompt = """
-!{node src/cli.js set {{args}}}
-"""

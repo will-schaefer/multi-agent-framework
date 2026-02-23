@@ -1,4 +1,0 @@
-description = "Lists all current tasks for the Meta-Agent Orchestrator (MAO)."
-prompt = """
-!{node src/cli.js list}
-"""

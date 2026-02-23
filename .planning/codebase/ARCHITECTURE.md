@@ -45,7 +45,7 @@ The knowledge base operates through a continuous cycle of discovery and synthesi
 ## Abstractions
 - **Scorecards**: Abstract evaluation frameworks for objective benchmarking.
 - **Analysis Methodology**: Standardized approaches for role decomposition and trace audits (defined in `AI-analysis-framework.md`).
-- **Squad Personas**: Reusable agent role definitions (found in `gemini-kit-archive/squads/`).
+- **Pod Personas**: Reusable agent role definitions (found in `gemini-kit-archive/squads/`).
 - **Compound Loop**: The core iterative workflow for knowledge accretion.
 
 ## Entry Points

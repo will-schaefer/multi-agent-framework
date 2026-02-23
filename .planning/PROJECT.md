@@ -21,7 +21,7 @@ A hierarchical meta-orchestration framework designed to unify disparate AI agent
 ### Active
 
 <!-- Building toward these to achieve the Core Value -->
-- [ ] **Hierarchical Controller** — Implement a "Master Agent" capable of delegating tasks to underlying frameworks.
+- [ ] **Hierarchical Controller** — Implement a "Pod Leader" capable of delegating tasks to underlying frameworks.
 - [ ] **Unified Memory System** — Create a persistent, shared state that synchronizes context across disparate agent sessions.
 - [ ] **Headless CLI Core** — Develop the primary command-line interface for headless, automated execution.
 - [ ] **Framework Bridge Protocol** — Define the interface for "wrapping" existing frameworks (like OMC or Gas Town) into the hierarchy.

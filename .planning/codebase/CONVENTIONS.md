@@ -13,7 +13,7 @@ This project is primarily a **research and analysis knowledge base**. Coding con
 - **Organization**:
     - Strategic reports: `geminidocs/analysis/` (planned) or root.
     - Framework analyses: `repo-analysis/`.
-    - Squad-specific content: `squads/` or `gemini-kit-archive/squads/`.
+    - Pod-specific content: `squads/` or `gemini-kit-archive/squads/`.
 - **Linking**: Use relative paths for cross-document references.
 
 ## Scripting Conventions (Python)

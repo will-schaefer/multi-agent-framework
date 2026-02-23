@@ -1,4 +1,0 @@
-description = "Displays the version of the Meta-Agent Orchestrator (MAO)."
-prompt = """
-!{node src/cli.js version}
-"""

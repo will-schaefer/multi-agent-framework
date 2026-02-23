@@ -1,4 +1,0 @@
-description = "Initializes a new task for the Meta-Agent Orchestrator (MAO)."
-prompt = """
-!{node src/cli.js task {{args}}}
-"""

@@ -7,31 +7,31 @@ const orchestrator = require('./orchestrator');
 
 const [command, ...args] = process.argv.slice(2);
 
-const MAO_VERSION = '0.1.0-alpha';
-const MAO_DIR = path.join(process.cwd(), '.mao');
-const TASKS_DIR = path.join(MAO_DIR, 'tasks');
+const PODZILLA_VERSION = '0.1.0-alpha';
+const PODZILLA_DIR = path.join(process.cwd(), '.podzilla');
+const TASKS_DIR = path.join(PODZILLA_DIR, 'tasks');
 
-// Initialize .mao directory if it doesn't exist
-if (!fs.existsSync(MAO_DIR)) {
-    fs.mkdirSync(MAO_DIR);
-    fs.writeFileSync(path.join(MAO_DIR, 'config.json'), JSON.stringify({ version: MAO_VERSION }, null, 2));
+// Initialize .podzilla directory if it doesn't exist
+if (!fs.existsSync(PODZILLA_DIR)) {
+    fs.mkdirSync(PODZILLA_DIR);
+    fs.writeFileSync(path.join(PODZILLA_DIR, 'config.json'), JSON.stringify({ version: PODZILLA_VERSION }, null, 2));
 }
 
-// Initialize .mao/tasks directory if it doesn't exist
+// Initialize .podzilla/tasks directory if it doesn't exist
 if (!fs.existsSync(TASKS_DIR)) {
     fs.mkdirSync(TASKS_DIR);
 }
 
 function status() {
-    console.log('--- Meta-Agent Orchestrator (MAO) Status ---');
-    console.log(`Version: ${MAO_VERSION}`);
+    console.log('--- Podzilla (The Killer App) Status ---');
+    console.log(`Version: ${PODZILLA_VERSION}`);
     console.log('State: Phase 1 (Foundation)');
     console.log('Memory Store: Pending');
     console.log('Worker Agents: None');
 }
 
 function version() {
-    console.log(`MAO Version: ${MAO_VERSION}`);
+    console.log(`Podzilla Version: ${PODZILLA_VERSION}`);
 }
 
 function createTask(intent) {
@@ -59,7 +59,7 @@ function listTasks() {
         console.log('No tasks found.');
         return;
     }
-    console.log('--- MAO Task List ---');
+    console.log('--- Podzilla Task List ---');
     files.forEach(file => {
         const task = JSON.parse(fs.readFileSync(path.join(TASKS_DIR, file)));
         console.log(`[${task.status}] ${task.id}: ${task.intent}`);
@@ -67,24 +67,17 @@ function listTasks() {
 }
 
 function help() {
-    console.log('--- MAO Help ---');
-    console.log('/mao:status         - Display MAO status');
-    console.log('/mao:version        - Display MAO version');
-    console.log('/mao:task           - Initialize a new task with intent');
-    console.log('/mao:list           - List all tasks');
-    console.log('/mao:run <task_id>  - Run the orchestrator for a specific task');
-    console.log('/mao:set <key> <val> - Set a memory key-value pair');
-    console.log('/mao:get <key>      - Get a memory value by key');
-    console.log('/mao:state          - Display global state');
-    console.log('/mao:help           - Show this help menu');
+    console.log('--- Podzilla Help ---');
+    console.log('/pod:status         - Display Podzilla status');
+    console.log('/pod:version        - Display Podzilla version');
+    console.log('/pod:task           - Initialize a new task with intent');
+    console.log('/pod:list           - List all tasks');
+    console.log('/pod:run <task_id>  - Run the orchestrator for a specific task');
+    console.log('/pod:set <key> <val> - Set a memory key-value pair');
+    console.log('/pod:get <key>      - Get a memory value by key');
+    console.log('/pod:state          - Display global state');
+    console.log('/pod:help           - Show this help menu');
 }
-    console.log('--- MAO Task List ---');
-    files.forEach(file => {
-        const task = JSON.parse(fs.readFileSync(path.join(TASKS_DIR, file)));
-        console.log(`[${task.status}] ${task.id}: ${task.intent}`);
-    });
-}
-
 switch (command) {
     case 'status':
         status();

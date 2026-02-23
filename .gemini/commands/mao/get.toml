@@ -1,4 +1,0 @@
-description = "Gets a memory value by key from the Meta-Agent Orchestrator (MAO)."
-prompt = """
-!{node src/cli.js get {{args}}}
-"""

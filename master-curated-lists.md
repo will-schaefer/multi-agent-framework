@@ -171,19 +171,21 @@ Every known GitHub awesome-list / curated-list repo mapped to the component cate
 
 | Repo | Description |
 |------|-------------|
-| [skillmatic-ai/awesome-agent-skills](https://github.com/skillmatic-ai/awesome-agent-skills) | Definitive Agent Skills resource — SKILL.md spec, 12+ platforms, catalogs, papers, guides |
-| [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills) | 856+ universal skills — Claude Code, Gemini CLI, Codex, Antigravity, Cursor, OpenCode |
-| [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) | Skills, tools, tutorials for Claude, Codex, Copilot, VS Code — cross-platform |
-| [skillcreatorai/Awesome-Agent-Skills](https://github.com/skillcreatorai/Awesome-Agent-Skills) | Universal skill repo — `npx ai-agent-skills install` for any agent (Claude, Cursor, VS Code, Amp) |
-| [awesome-opencode/awesome-opencode](https://github.com/awesome-opencode/awesome-opencode) | Plugins, themes, agents for OpenCode (cross-agent compatible) |
-| [github/awesome-copilot](https://github.com/github/awesome-copilot) | **Official** — prompts, instructions, agents, skills, collections for GitHub Copilot ecosystem |
-| [Ischca/awesome-agents-md](https://github.com/Ischca/awesome-agents-md) | Curated AGENTS.md files, templates, guides — works with Codex, Gemini, any AGENTS.md agent |
+| [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills) | **⭐ 9.2/10 (Tier A+)** — 13.9k★, 889 validated universal skills with 5-point automated validation, risk classification, workflow bundles. Best curation quality in the ecosystem. Claude Code, Gemini CLI, Codex, Cursor, OpenCode, Amp |
+| [github/awesome-copilot](https://github.com/github/awesome-copilot) | **⭐ 8.8/10 (Tier A)** — **Official** GitHub repo, 21.6k★. Modular architecture (`.prompt.md`, `.agent.md`, `.instructions.md`, hooks, plugins). 200+ curated skills, 40+ contributors |
+| [awesome-opencode/awesome-opencode](https://github.com/awesome-opencode/awesome-opencode) | **7.5/10 (Tier B+)** — 2.5k★, 50+ plugins. Emerging OpenCode ecosystem with GitHub Actions auto-regeneration. OpenCode-focused |
+| [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) | **7.0/10 (Tier B)** — 2.3k★, 8-language docs (EN, ZH-CN, ZH-TW, JA, KO, ES). ⚠️ Only 18 commits lifetime — maintenance appears abandoned |
+| [skillcreatorai/Awesome-Agent-Skills](https://github.com/skillcreatorai/Awesome-Agent-Skills) | **6.8/10 (Tier B-)** — `npx ai-agent-skills install` with path detection. ⚠️ Forked from ComposioHQ; 3.6k forks but only 117 stars (abandonment signal) |
+| [skillmatic-ai/awesome-agent-skills](https://github.com/skillmatic-ai/awesome-agent-skills) | **6.5/10 (Tier B-)** — Meta-curation only; ⚠️ "44K skills" claim unverified, delivers zero actual skills (links only). 204★ |
+| [Ischca/awesome-agents-md](https://github.com/Ischca/awesome-agents-md) | AGENTS.md convention reference — 15 templates, Codex-focused. Useful for AGENTS.md format understanding, not a skill repository |
 
 Key directories & marketplaces:
-- [agentskill.sh](https://agentskill.sh/) — 44k+ skills with security scanning and /learn installer
-- [skills.sh](https://skills.sh/) — Vercel's skill directory and leaderboard
-- [awesome-skills.com](https://awesome-skills.com/) — 713+ skills in universal SKILL.md format
-- [AgentSkills.io](https://agentskills.io/) — Open standard spec for skill metadata and interoperability
+- [agentskill.sh](https://agentskill.sh/) — 53k+ skills indexed (commercial, Yuki Capital), two-layer security scanning, discovered ClawHub attack (341 malicious skills, 12% infection rate)
+- [skills.sh](https://skills.sh/) — Vercel-backed, 100+ curated, 17 platforms, `npx skills add`, Snyk security partnership. 20K installs in first 6 hours
+- [awesome-skills.com](https://awesome-skills.com/) — 700+ community-curated skills in universal SKILL.md format
+- [AgentSkills.io](https://agentskills.io/) — Official SKILL.md specification (Apache 2.0), 10.1k★. Not a directory — canonical format definition
+
+> **Deep analysis**: See `cross-platform-universal-ecosystems-analysis.md` for full quality scorecards, platform coverage matrix, three-layer architecture (AGENTS.md/Skills/MCP), market dynamics, and 18-month trajectory predictions.
 
 ---
 

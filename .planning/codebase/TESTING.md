@@ -18,6 +18,6 @@ The project currently functions as a **research and analysis knowledge base** an
 
 ## Future Testing Patterns (Planned Integration)
 The "Integration Plan: SuperGemini + Gemini Kit" outlines the following for future implementation:
-- **Security Squad**: `security-auditor` and `dependency-expert` will use tools like Semgrep and IvyCheck.
+- **Security Pod**: `security-auditor` and `dependency-expert` will use tools like Semgrep and IvyCheck.
 - **Review Phase**: A formal `/review` step in the Compound Loop will validate changes against critical patterns and security hooks.
 - **Validation Gates**: The "Brain & Hands" model includes a "Verified Code" goal, implying the introduction of automated tests (e.g., `pytest` for Python components) as the framework matures.

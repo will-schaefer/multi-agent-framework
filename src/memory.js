@@ -1,12 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const MAO_DIR = path.join(process.cwd(), '.mao');
-const MEMORY_FILE = path.join(MAO_DIR, 'memory.json');
+const PODZILLA_DIR = path.join(process.cwd(), '.podzilla');
+const MEMORY_FILE = path.join(PODZILLA_DIR, 'memory.json');
 
 function init() {
-    if (!fs.existsSync(MAO_DIR)) {
-        fs.mkdirSync(MAO_DIR);
+    if (!fs.existsSync(PODZILLA_DIR)) {
+        fs.mkdirSync(PODZILLA_DIR);
     }
     if (!fs.existsSync(MEMORY_FILE)) {
         fs.writeFileSync(MEMORY_FILE, JSON.stringify({}, null, 2));
@@ -34,7 +34,7 @@ function get(key) {
 function state() {
     init();
     const memory = JSON.parse(fs.readFileSync(MEMORY_FILE));
-    console.log('--- MAO Global State ---');
+    console.log('--- Podzilla Global State ---');
     console.log(JSON.stringify(memory, null, 2));
 }
 
